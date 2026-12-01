@@ -24,6 +24,7 @@
 | 3. Реализация и контроль качества | [Процесс разработки](https://github.com/Mizzzord/history-clipboard-srs/wiki/Процесс-разработки) · [Pull requests](https://github.com/Mizzzord/history-clipboard-srs/pulls?q=is%3Apr+is%3Amerged) · [Actions](https://github.com/Mizzzord/history-clipboard-srs/actions) |
 | 4. Проектирование БД | [Нормализация и ER-модель](database/normalization.md) · [SQL-скрипты](database) |
 | 5. Моделирование поведения | [Use Case и четыре диаграммы последовательности](docs/behavior/README.md) |
+| 6. Тестирование API в Postman | [Коллекция, mock-сервер и результаты](docs/api/README.md) · [Теория для защиты](docs/api/theory.md) |
 
 ## Что умеет приложение
 

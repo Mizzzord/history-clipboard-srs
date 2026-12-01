@@ -1,0 +1,28 @@
+name: Postman API contract
+on:
+  push:
+    paths: ['docs/api/**', '.github/workflows/postman.yml']
+  pull_request:
+    paths: ['docs/api/**', '.github/workflows/postman.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the local mock and Postman collection
+        working-directory: docs/api
+        run: |
+          node mock-server.mjs &
+          mock_pid=$!
+          trap 'kill "$mock_pid" 2>/dev/null || true' EXIT
+          curl --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            --output /dev/null http://127.0.0.1:8765/tags
+          npx --yes newman@6.2.3 run history-clipboard.postman_collection.json -e local.postman_environment.json --bail
