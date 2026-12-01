@@ -5,6 +5,11 @@ on:
   pull_request:
     paths: ['docs/api/**', '.github/workflows/postman.yml']
   workflow_dispatch:
+    inputs:
+      check_cloud:
+        description: 'Также проверить публичный mock-сервер Postman Cloud'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,3 +31,7 @@ jobs:
           curl --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
             --output /dev/null http://127.0.0.1:8765/tags
           npx --yes newman@6.2.3 run history-clipboard.postman_collection.json -e local.postman_environment.json --bail
+      - name: Run the collection against public Postman Cloud
+        if: github.event_name == 'workflow_dispatch' && inputs.check_cloud
+        working-directory: docs/api
+        run: npx --yes newman@6.2.3 run history-clipboard.postman_collection.json -e cloud.postman_environment.json --timeout-request 10000

@@ -1679,6 +1679,17 @@
   ],
   "event": [
     {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.variables.replaceIn(\"{{base_url}}\").endsWith(\".mock.pstmn.io\")) {",
+          "    pm.request.headers.upsert({ key: \"Connection\", value: \"close\" });",
+          "}"
+        ]
+      }
+    },
+    {
       "listen": "test",
       "script": {
         "type": "text/javascript",
